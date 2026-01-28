@@ -17,11 +17,14 @@ class ConfigManager {
                 this.initialized = true;
                 console.log('YesDev 全局配置已成功初始化！');
             } else {
-                console.error('初始化YesDev全局配置失败:', response);
-                // 在生产环境中可能需要更健壮的错误处理，例如重试或退出
+                console.warn('YesDev全局配置初始化失败，将使用默认配置:', response);
+                // 标记为已初始化，避免重复尝试
+                this.initialized = true;
             }
         } catch (error) {
-            console.error('请求YesDev全局配置时发生错误:', error);
+            console.warn('请求YesDev全局配置时发生错误，将使用默认配置:', error);
+            // 标记为已初始化，避免重复尝试
+            this.initialized = true;
         }
     }
 
@@ -79,4 +82,4 @@ class ConfigManager {
 }
 
 const configManager = new ConfigManager();
-export { configManager }; 
+export { configManager };
